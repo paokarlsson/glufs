@@ -10,7 +10,8 @@ Installerbar webbapp utan konton och server, och den fungerar offline när den h
 ## Så spelar man
 
 - **Ett djur valt:** barnet spelar själv. Efter sex tuggor rapar Glufs och barnet väljer en present.
-- **Flera djur valda:** mobilen skickas runt och en dold klocka går. Magen kurrar mer och mer. Den som håller
+- **Flera djur valda:** mobilen skickas runt och en dold klocka går. Skärmen visar vilket djur som ger mobilen till
+  vilket, och den som får den trycker på sitt djur. Magen kurrar mer och mer. Den som håller
   mobilen när Glufs rapar väljer presenten. Ingen åker ut.
 - **Fel svar:** maten spottas ut och försvinner från bordet, så det går alltid att komma vidare.
 - **Vuxensidan:** håll inne låset på startskärmen. Där syns framstegen, och där väljer man vad som övas.
