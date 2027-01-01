@@ -1,7 +1,7 @@
 {
-  "name": "Mata Glufs",
-  "short_name": "Mata Glufs",
-  "description": "Lärandespel för barn som inte kan läsa än.",
+  "name": "Glufs",
+  "short_name": "Glufs",
+  "description": "Två spel för barn som inte kan läsa än: Mata Glufs och Natta Glufs.",
   "lang": "sv",
   "id": "./",
   "start_url": "./",
@@ -31,8 +31,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Godnatt Glufs",
-      "url": "./#godnatt",
+      "name": "Natta Glufs",
+      "url": "./#natta",
       "icons": [
         {
           "src": "ikon-192.png",

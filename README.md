@@ -1,13 +1,16 @@
-# Mata Glufs
+# Glufs
 
-Lärandespel för barn som inte kan läsa än. Monstret Glufs visar i en tankebubbla vad det vill äta. Barnet
+Två spel för barn som inte kan läsa än. Startskärmen har två val: **Mata Glufs**, ett lärandespel, och
+**Natta Glufs**, en lugn kvällsrutin.
+
+I Mata Glufs visar monstret i en tankebubbla vad det vill äta. Barnet
 trycker på rätt sak eller drar den till munnen. Spelet har ingen text, bara bokstäver och siffror att öva på.
 
 Spela: <https://paokarlsson.github.io/glufs/>
 
 Installerbar webbapp utan konton och server, och den fungerar offline när den har öppnats en gång.
 
-## Så spelar man
+## Så spelar man Mata Glufs
 
 - **Ett djur valt:** barnet spelar själv. Efter sex tuggor rapar Glufs och barnet väljer en present.
 - **Flera djur valda:** mobilen skickas runt och en dold klocka går. Skärmen visar vilket djur som ger mobilen till
@@ -16,17 +19,20 @@ Installerbar webbapp utan konton och server, och den fungerar offline när den h
 - **Fel svar:** maten spottas ut och försvinner från bordet, så det går alltid att komma vidare.
 - **Vuxensidan:** tryck på reglageknappen på startskärmen. Där syns framstegen, och där väljer man vad som övas.
 
-## Godnatt Glufs, det lugna spelet
+## Natta Glufs
 
-Månen på startskärmen byter till ett lugnt spel för nedvarvning. Det går också att öppna direkt med `#godnatt`.
-Glufs ska sova och vill ha med sig sex saker i sängen.
+En lugn kvällsrutin på några minuter. Den har inga uppgifter och inga fel svar. Går att öppna direkt med `#natta`.
 
-- Dova färger (samma bilder, dämpade av `mute`), långsamma rörelser, mjuka och låga ljud, ingen vibration.
-- Inga poäng, presenter eller klockor. Fel svar tonas bort och rätt svar får en svag ring.
-- Uppgifterna är ett steg lättare än barnets nivå, har högst tre val och ändrar inte nivån.
-- Ögonlocken sjunker och rummet blir mörkare för varje sak. När Glufs har somnat är spelet slut, utan knapp för en ny omgång.
+1. Borsta Glufs tänder.
+2. Välj en mössa.
+3. Välj ett täcke.
+4. Lägg de tre gosedjuren i sängen. Alla får plats.
+5. Släck de tre lyktorna.
+6. Klappa Glufs tills den somnar. Skärmen blir mörk och det är slut, utan knapp för en ny omgång.
 
-## Det här övas
+Dova, varma färger (samma bilder, dämpade av `mute`), långsamma rörelser, en svag speldosa och ingen vibration.
+
+## Det här övas i Mata Glufs
 
 | Område | Från | Till |
 |---|---|---|

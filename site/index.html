@@ -2,13 +2,13 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<title>Mata Glufs</title>
+<title>Glufs</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lärandespel för barn som inte kan läsa än. Mata monstret Glufs med rätt sak.">
+<meta name="description" content="Två spel för barn som inte kan läsa än. Mata Glufs för att lära, Natta Glufs för att varva ner.">
 <meta name="theme-color" content="#ffb300">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
-<meta name="apple-mobile-web-app-title" content="Mata Glufs">
+<meta name="apple-mobile-web-app-title" content="Glufs">
 <style>
 @font-face{font-family:Chango;src:url(typsnitt/chango.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Andika;src:url(typsnitt/andika-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -108,28 +108,55 @@ svg{display:block}[hidden]{display:none!important}
 @keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 @keyframes blink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
 @keyframes rum{25%{translate:-3px 0}75%{translate:3px 0}}
-/* ---------- Godnatt Glufs: dova färger, långsamma rörelser, inget som studsar ---------- */
-.night{--wall:#4a546c;--ink:#242838;--cloth:#566660;--paper:#d8d1c2}
-.night #room{display:none}html:not(.night) #roomn{display:none}
-.night #title{color:#d8d1c2}
-.night *,.night *::before,.night *::after{animation:none!important}
-.night .pal{background:#4b5954}.night .pal[aria-pressed=true]{background:var(--paper)}
-.night #go{background:#b08a63;box-shadow:none}
-.night .plate{background:var(--paper);box-shadow:none;transition:opacity 1.4s}
-.night #opts,.night #bubble{animation:dawn 1.6s!important}
-.night #bubble::before,.night #bubble::after{animation:none!important}
-.night .plate.glow{box-shadow:0 0 0 7px #a9b79a;transition:box-shadow 2s,opacity 1.4s}
-.night #mon .all{animation:breath 6s ease-in-out infinite!important;transform-origin:160px 320px}
-.night #mon .lid{transform:scaleY(var(--lid,.2));transition:transform 3s}
-.night #mon[data-m=open] .m-open{animation:yawn 3.2s ease-in-out both!important;transform-origin:160px 205px}
-.night #finger{animation:none!important;opacity:.75}
-.night #pass .tap{opacity:.8}.night #pass .tel{bottom:34%}
-#dusk{position:fixed;inset:0;background:#12151f;opacity:0;pointer-events:none;transition:opacity 5s;z-index:8}
-.fade{opacity:0;transition:opacity 2.5s}
+/* ---------- Startskärmen: två halvor, två val ---------- */
+#menu{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;z-index:3}
+#menu button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;padding:max(16px,2.5vh) 16px 0;touch-action:manipulation}
+#menu span{font:400 clamp(32px,9.6vw,54px)/1.05 Chango,"Arial Black",sans-serif;flex:none}
+#menu svg#mon{margin-top:6px}
+#m-mata span{margin-top:44px}
+#m-mata{background:#ffc629;border-bottom:5px solid #2b1233!important}
+#m-natta{background:#6d5a5d;color:#e4d8c4}
+#m-natta::after{content:"";flex:none;width:calc(100% + 32px);height:11%;background:#c9bba8;border-top:4px solid #2b2230}
+#menu .gear{position:absolute;top:10px;right:14px;width:48px;height:48px;padding:0;display:grid;place-content:center;overflow:visible}
+@media(min-aspect-ratio:1/1){#menu{grid-template:1fr/1fr 1fr}#m-mata{border-bottom:0!important;border-right:5px solid #2b1233!important}#m-natta span{margin-top:44px}}
+/* ---------- Natta Glufs: varmt, dovt och långsamt ---------- */
+.night{--wall:#6d5a5d;--ink:#2b2230;--paper:#e0d5c2}
+.night #room{display:none}
+.night #stage{touch-action:none;padding-bottom:0}
+#lamps{display:flex;justify-content:space-around;width:100%;max-width:520px;height:clamp(104px,19vh,170px);margin-top:-56px;flex:none}
+.lamp{position:relative;width:78px;height:100%;transform-origin:top;touch-action:manipulation}
+.lamp:nth-child(2){height:128%}.lamp:first-child{margin-left:34px}
+.lamp i{position:absolute;left:50%;bottom:-58px;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.5),rgba(255,200,130,.16) 45%,transparent 68%);transition:opacity 2.5s;pointer-events:none}
+.lamp svg{position:absolute;bottom:0;left:0;width:78px;height:78px}
+.lamp::before{content:"";position:absolute;left:50%;top:0;bottom:70px;border-left:4px solid var(--ink);margin-left:-2px}
+.lamp .lit{transition:opacity 2.5s}
+.lamp.off i,.lamp.off .lit{opacity:0}
+.lamp.ask{animation:sway 5s ease-in-out infinite}
+.night #table{background:#c9bba8;padding-top:44px}
+.night #table::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:#e0d5c2;border-bottom:4px solid var(--ink);z-index:1}
+#quilt{position:absolute;inset:26px 0 0;opacity:0;transition:opacity 2.5s}
+#quilt.on{opacity:1}
+.q0{background:conic-gradient(#a98a6a 25%,#8f6f72 0 50%,#a98a6a 0 75%,#7f8a78 0) 0 0/108px 108px}
+.q1{background:repeating-linear-gradient(90deg,#8a7f9b 0 34px,#b3a0a0 34px 52px,#756a86 52px 86px,#b3a0a0 86px 104px)}
+.q2{background:radial-gradient(circle,#d8c49a 0 9px,transparent 10px) 0 0/56px 56px,radial-gradient(circle,#d8c49a 0 9px,transparent 10px) 28px 28px/56px 56px,#6f8180}
+#cush{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:520px;justify-items:center;animation:dawn 1.8s}
+.cushion{width:100%;max-width:138px;aspect-ratio:1;border-radius:36%;background:var(--paper);border:4px solid var(--ink);padding:9%;display:grid;place-items:center;overflow:hidden;transition:opacity 1.5s}
+.cushion svg{width:100%;height:100%}.cushion>div{width:100%;height:100%;border-radius:30%;border:4px solid var(--ink)}
+.cushion:disabled{opacity:.25}.soft{opacity:0!important;transition:opacity 1.5s}
+.night #mon .all{animation:breath 6s ease-in-out infinite;transform-origin:160px 320px}
+.night #mon .lid{animation:none;transform:scaleY(var(--lid,.12));transition:transform 3s}
+.night #mon[data-m=teeth] .m-teeth,.night #mon[data-m=yawn] .m-open{display:block}
+.night #mon[data-m=yawn] .m-open{animation:yawn 3.4s ease-in-out both;transform-origin:160px 205px}
+.ease{transition:opacity 2s}
+#tool{position:fixed;width:104px;height:104px;z-index:6;pointer-events:none;animation:dawn 1.5s}
+#tool.show svg{animation:stroke 3.2s ease-in-out infinite}
+.night #finger{animation:dawn 1.5s;opacity:.85}
+#dusk{position:fixed;inset:0;background:#15131f;opacity:0;pointer-events:none;transition:opacity 5s;z-index:8}
 @keyframes dawn{from{opacity:0}}
-@keyframes breath{50%{transform:scale(1.008,1.018)}}
+@keyframes sway{25%{transform:rotate(2.5deg)}75%{transform:rotate(-2.5deg)}}
+@keyframes breath{50%{transform:scale(1.008,1.02)}}
+@keyframes stroke{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
 @keyframes yawn{0%{transform:scale(.3,.05)}45%,65%{transform:scale(.62,.8)}100%{transform:scale(.3,.05)}}
-@media (prefers-reduced-motion:reduce){.night #opts,.night #bubble,.night #mon .all,.night #mon[data-m=open] .m-open{animation:none!important}}
 </style>
 
 <div id="app">
@@ -149,12 +176,6 @@ svg{display:block}[hidden]{display:none!important}
     <rect x="-800" y="560" width="2000" height="240" fill="#f2a900"/>
   </svg>
 
-  <svg id="roomn" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
-    <rect x="-800" width="2000" height="800" fill="#4a546c"/>
-    <rect x="-800" y="560" width="2000" height="240" fill="#434c63"/>
-    <g stroke="#242838" stroke-width="4"><rect x="-46" y="215" width="112" height="150" rx="10" fill="#2f3850"/><path d="M-46 330q28-26 56-6t56-8v39a10 10 0 0 1-10 10H-36a10 10 0 0 1-10-10z" fill="#3b4c4a"/><path d="M44 238a17 17 0 1 0 12 24 14 14 0 0 1-12-24z" fill="#cfc8ae" stroke="none"/><path d="M10 215V365M-46 285H66" fill="none"/></g>
-    <g fill="#b9b8ae"><circle cx="24" cy="306" r="2"/><circle cx="52" cy="298" r="1.6"/><circle cx="22" cy="240" r="1.6"/></g>
-  </svg>
   <main id="stage"></main>
   <div id="table"></div>
 </div>
@@ -180,10 +201,11 @@ svg{display:block}[hidden]{display:none!important}
 <dialog id="adult" aria-labelledby="ah"><div>
   <button class="round" id="aclose" aria-label="Stäng"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1233" stroke-width="4" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
   <h2 id="ah">För dig som är vuxen</h2>
+  <p><strong>Mata Glufs</strong> är lärandespelet. <strong>Natta Glufs</strong> är en lugn kvällsrutin på några minuter, utan uppgifter och utan fel svar. När Glufs har somnat blir skärmen mörk och det är slut.</p>
+  <h3>Så spelar man Mata Glufs</h3>
   <p>Glufs visar i tankebubblan vad den vill äta. Barnet trycker på rätt sak eller drar den till munnen. Fel mat spottas ut och försvinner, så det går alltid att komma vidare.</p>
   <p>Välj ett djur för att spela själv. Välj flera för att skicka runt mobilen: den som håller den när Glufs rapar får välja en present. Ingen åker ut.</p>
   <p>Låt barnet ha samma djur varje gång. Varje djur har sin egen svårighet, så en treåring och en sexåring kan spela tillsammans.</p>
-  <p><strong>Månen på startskärmen</strong> öppnar Godnatt Glufs, ett lugnt spel för nedvarvning. Glufs ska sova och vill ha med sig sex saker i sängen. Det har dova färger och mjuka ljud men inga presenter och ingen klocka. Uppgifterna är ett steg lättare än vanligt och påverkar inte nivån. När Glufs har somnat blir skärmen mörk och spelet är slut.</p>
   <h3>Det här övas</h3>
   <div id="skills"></div>
   <h3>Ljud</h3>
@@ -279,9 +301,9 @@ halsduk:{s:'neck',d:'<path d="M62 246q98 34 196 0v24q-98 32-196 0z" fill="#ffd23
 };
 const giftIcon=id=>{const g=GIFT[id];return g.c?svg(`<path d="M18 30h64v58q0 6-6 6H24q-6 0-6-6z" fill="#dfe9ea"/><path d="M18 30h64v16q-8 12-14 2t-14 10-16-4-20 2z" fill="${g.c[0]}"/><ellipse cx="50" cy="30" rx="32" ry="10" fill="${g.c[0]}"/><path d="M18 30Q50-20 82 30" class="l"/>`):`<svg class="o" viewBox="${g.v}">${g.d}</svg>`};
 
-/* ---------- Lugnt läge: samma bilder, men färgerna dämpas när de ritas ---------- */
+/* ---------- Natta: samma bilder, men färgerna dämpas när de ritas ---------- */
 let night=false;
-const mute=s=>!night?s:s.replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi,(m,h)=>{if(h.length===3)h=[...h].map(x=>x+x).join('');const c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),g=c[0]*.3+c[1]*.59+c[2]*.11;return'#'+c.map((x,i)=>Math.round((g+(x-g)*.5)*[.86,.82,.77][i]).toString(16).padStart(2,'0')).join('')});
+const mute=s=>s.replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi,(m,h)=>{if(h.length===3)h=[...h].map(x=>x+x).join('');const c=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),g=c[0]*.3+c[1]*.59+c[2]*.11;return'#'+c.map((x,i)=>Math.round((g+(x-g)*.55)*[.89,.83,.76][i]).toString(16).padStart(2,'0')).join('')});
 
 /* ---------- Sparat i webbläsaren ---------- */
 const KEY='mata-glufs-1';
@@ -293,9 +315,8 @@ storlek:['störst','minst','den mittersta'],
 antal:['1 till 3, lika många','tärningsprickar till 5','siffra till antal','antal till siffra, upp till 9','räkna trumslag','plus upp till 5','plus upp till 9'],
 'mönster':['varannan','två av samma','tre olika','antalet växer'],
 bokstav:['hitta samma bokstav','första bokstaven i ordet','bokstav till sak','första bokstaven, lika bokstäver','stor till liten bokstav']};
-let S={night:false,lv:{},on:Object.fromEntries(Object.keys(SK).map(k=>[k,true])),snd:true,talk:true,wear:{},seen:false};
+let S={lv:{},on:Object.fromEntries(Object.keys(SK).map(k=>[k,true])),snd:true,talk:true,wear:{},seen:false};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={...S,...o,on:{...S.on,...o.on}}}catch{}
-if(location.hash==='#godnatt')S.night=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const lev=(p,k)=>((S.lv[p]??={})[k]??={v:0,n:0,miss:0});
 
@@ -317,9 +338,11 @@ fanfar:()=>[523,523,784,659,784,1047].forEach((f,i)=>tone(f,i*.13,.34,{type:'tri
 rumble:g=>{for(let i=0;i<4;i++)tone(58+R()*24,i*.12,.22,{type:'sawtooth',g:.1+.16*g})},
 burp:()=>{if(!ac||!S.snd)return;const a=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),f=ac.createBiquadFilter(),v=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(95,a);o.frequency.linearRampToValueAtTime(130,a+.25);o.frequency.linearRampToValueAtTime(62,a+1.25);l.type='square';l.frequency.value=27;lg.gain.value=26;l.connect(lg).connect(o.frequency);f.type='lowpass';f.Q.value=7;f.frequency.setValueAtTime(380,a);f.frequency.linearRampToValueAtTime(950,a+.3);f.frequency.linearRampToValueAtTime(260,a+1.25);v.gain.setValueAtTime(.001,a);v.gain.linearRampToValueAtTime(.95,a+.06);v.gain.setValueAtTime(.95,a+.95);v.gain.exponentialRampToValueAtTime(.001,a+1.35);o.connect(f).connect(v).connect(out);o.start(a);l.start(a);o.stop(a+1.4);l.stop(a+1.4)}
 };
-const HUSH={pop:()=>tone(196,0,.7,{g:.07,at:.06}),yes:()=>{tone(262,0,1.6,{g:.07,at:.15});tone(330,.5,2,{g:.06,at:.2})}};
-for(const k in SFX){const loud=SFX[k];SFX[k]=(...a)=>night?HUSH[k]?.():loud(...a)}
-const buzz=p=>{if(!night)try{navigator.vibrate?.(p)}catch{}};
+/* Nattens ljud: svaga och mjuka. Speldosan plockar långsamma toner ur en femtonsskala. */
+const HUSH={tap:()=>tone(262,0,1.4,{g:.06,at:.08}),off:()=>tone(247,0,1.8,{g:.07,at:.05,to:165}),brush:()=>hiss(0,.16,2400,.05),purr:()=>{for(let i=0;i<5;i++)tone(128,i*.09,.1,{type:'triangle',g:.055,at:.03})}};
+let box=0,boxG=1;
+const lull=on=>{clearInterval(box);if(!on)return;const P=[262,294,330,392,440,523,587];let i=3,n=0;boxG=1;box=setInterval(()=>{if(document.hidden||$('#adult').open)return;if(n++%4===3)return;i=Math.max(0,Math.min(6,i+pick([-2,-1,-1,1,1,2])));tone(P[i],0,3.4,{g:.045*boxG,at:.02});if(n%8===1)tone(P[0]/2,0,4,{g:.05*boxG,at:.3})},1500)};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 
 /* ---------- Röst: först enhetens svenska röst, annars Claudes, annars tyst ---------- */
 let sv=null,tts=null,keep=null;
@@ -328,7 +351,7 @@ findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catc
 (async()=>{try{tts=await window.claude?.use?.('tts')||null}catch{}})();
 const hush=()=>{try{speechSynthesis.cancel()}catch{}try{tts?.stop()}catch{}};
 const say=t=>{if(!S.talk||!t)return;
-  if(sv){try{speechSynthesis.cancel();keep=new SpeechSynthesisUtterance(t);keep.voice=sv;keep.lang=sv.lang;keep.rate=night?.76:.88;keep.pitch=night?.95:1.15;keep.volume=night?.65:1;speechSynthesis.speak(keep)}catch{}}
+  if(sv){try{speechSynthesis.cancel();keep=new SpeechSynthesisUtterance(t);keep.voice=sv;keep.lang=sv.lang;keep.rate=night?.76:.88;keep.pitch=night?.95:1.15;keep.volume=night?.7:1;speechSynthesis.speak(keep)}catch{}}
   else if(tts){try{tts.speak(t,{rate:night?.75:.9}).catch(e=>{if(e?.code==='not_granted')tts=null})}catch{}}};
 
 /* ---------- Uppgifterna. Varje uppgift ger {bubble, say, done, opts:[{h,l,ok}]} ---------- */
@@ -388,33 +411,35 @@ const nextTask=p=>{
   const k=mix(ks).sort((a,b)=>lev(p,a).n-lev(p,b).n+(R()-.5)*4)[0];lastK=k;
   const top=Math.floor(lev(p,k).v),l=top>0&&R()<.3?top-1:top,t=MAKE[k](l);
   t.k=k;t.l=l;t.opts=mix(t.opts);return t};
-/* Lugnt läge: ett steg lättare, högst tre val, ingen trumma och inget plus. Nivån ändras inte. */
-const calmTask=p=>{const ks=Object.keys(SK).filter(k=>S.on[k]&&k!==lastK),k=pick(ks.length?ks:Object.keys(SK).filter(k=>S.on[k]));lastK=k;
-  const l=Math.max(0,Math.min(k==='antal'?3:9,Math.floor(lev(p,k).v)-1)),t=MAKE[k](l);
-  t.k=k;t.l=l;const ok=t.opts.find(o=>o.ok);t.opts=mix([ok,...mix(t.opts.filter(o=>!o.ok)).slice(0,2)]);return t};
 const grade=(p,t,ok)=>{const x=lev(p,t.k);x.n++;if(!ok)x.miss++;
   if(ok&&t.l<Math.floor(x.v))x.v+=.05;else x.v+=ok?(x.miss?.17:.34):-.7;
   x.v=Math.max(0,Math.min(STEG[t.k].length-.01,x.v));save()};
 
 /* ---------- Monstret ---------- */
 const eye=(x,s)=>`<circle cx="${x}" cy="122" r="31" fill="#fff" class="k"/><g class="pup"><circle cx="${x+s}" cy="126" r="15" fill="#2b1233"/><circle cx="${x+s+6}" cy="119" r="5" fill="#fff"/></g><clipPath id="ey${x}"><circle cx="${x}" cy="122" r="29"/></clipPath><g clip-path="url(#ey${x})"><path class="lid d" d="M${x-31} 91h62v62h-62z"/></g>`;
-const SLOT=6;
-const keptArt=()=>G.kept.map((h,i)=>`<svg class="o" x="${6+i*52}" y="262" width="48" height="48" viewBox="0 0 100 100">${h}</svg>`).join('');
-const monster=()=>{const w=night?{}:S.wear,g=s=>w[s]?`<g class="k" style="stroke-width:5">${GIFT[w[s]].d}</g>`:'';
- return `<svg id="mon" data-m="smile" viewBox="0 -52 320 372" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Glufs">${night?mute('<rect x="-4" y="6" width="328" height="260" rx="52" fill="#f4efe2" class="k"/>'):''}<g class="all"><g class="fat">
- <path ${night?'display="none"':''} d="M44 210Q-4 190 6 148q12-14 24 2 2 26 30 30z" class="b k"/><path ${night?'display="none"':''} d="M276 210q48-20 38-62-12-14-24 2-2 26-30 30z" class="b k"/>
- <path d="M84 74Q60 50 66 22q30 2 50 34zM236 74q24-24 18-52-30 2-50 34z" fill="${mute('#fff3d0')}" class="k"/>
+const CAPC=['#6f8fc4','#d9a24a','#c9768a'];
+const cap=c=>`<g class="k"><path d="M104 66Q126-14 190-6q62 8 76 78-34-44-58-14-52-26-104 8z" fill="${c}"/><path d="M98 76q62-44 124 0l-6 15q-56-36-112 0z" fill="#f4efe2"/><circle cx="267" cy="80" r="12" fill="#f4efe2"/></g>`;
+/* Glufs i sängen: kudde, mössa och gosedjur läggs till under kvällen. */
+const sleeper=capped=>{const d=monster({}).replace(/<path d="M44 210.*?\/>/,'').replace(/<path d="M276 210.*?\/>/,'');
+  return mute(d.replace('<g class="all">','<rect x="-8" y="0" width="336" height="340" rx="56" fill="#f4efe2" class="k"/><g class="all">')
+  .replace('<g class="m m-smile">','<g class="m m-teeth"><rect x="92" y="178" width="136" height="58" rx="28" fill="#4a0f2c" class="k"/><path d="M104 184h112q9 10 6 20H98q-3-10 6-20zM100 210h120q-2 14-14 20h-92q-12-6-14-20z" fill="#ffffff"/><path id="dirt" d="M104 184h112q9 10 6 20H98q-3-10 6-20zM100 210h120q-2 14-14 20h-92q-12-6-14-20z" fill="#e0b84a"/><path d="M121 184v46M141 184v46M160 184v46M179 184v46M199 184v46M98 207h124" fill="none" stroke="#2b2230" stroke-width="3"/><g id="foam"></g></g><g class="m m-smile">')
+  .replace('</g></g></svg>',`<g id="ncap">${capped?cap(CAPC[0]):''}</g></g></g><g id="pals"></g></svg>`))};
+const monster=(wear)=>{const w=wear||S.wear,g=s=>w[s]?`<g class="k" style="stroke-width:5">${GIFT[w[s]].d}</g>`:'';
+ return `<svg id="mon" data-m="smile" viewBox="0 -52 320 372" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Glufs"><g class="all"><g class="fat">
+ <path d="M44 210Q-4 190 6 148q12-14 24 2 2 26 30 30z" class="b k"/><path d="M276 210q48-20 38-62-12-14-24 2-2 26-30 30z" class="b k"/>
+ <path d="M84 74Q60 50 66 22q30 2 50 34zM236 74q24-24 18-52-30 2-50 34z" fill="#fff3d0" class="k"/>
  <path d="M160 46c74 0 118 60 122 142 4 72-8 140-14 160H52c-6-20-18-88-14-160C42 106 86 46 160 46z" class="b k"/>
  <path d="M230 78c34 28 50 66 52 110 4 72-8 140-14 160h-40c26-90 30-190 2-270z" class="d" opacity=".55"/>
  <ellipse cx="160" cy="306" rx="80" ry="52" fill="#ffd9e4" opacity=".85"/>
  <circle cx="66" cy="176" r="10" class="d"/><circle cx="76" cy="222" r="7" class="d"/><circle cx="160" cy="68" r="8" class="d"/><circle cx="138" cy="60" r="5" class="d"/>
- ${mute(eye(122,4)+eye(198,-4))}
+ ${eye(122,4)}${eye(198,-4)}
  <g class="m m-smile"><path d="M96 180q64 56 128 0" fill="none" class="k"/><path d="M122 197l6 19 14-11zM178 205l14 10 5-18z" fill="#fff" class="k" style="stroke-width:5"/></g>
  <g class="m m-open"><path d="M92 176q68-20 136 0 4 84-68 84t-68-84z" fill="#4a0f2c" class="k"/><path d="M116 236q44-32 88 0-16 24-44 24t-44-24z" fill="#ff8fae"/><path d="M112 172l8 24 16-27zM184 169l16 27 8-24z" fill="#fff" class="k" style="stroke-width:5"/></g>
  <g class="m m-chew"><ellipse cx="160" cy="205" rx="50" ry="22" fill="#4a0f2c" class="k"/></g>
  <g class="m m-yuck"><path d="M98 208q16-22 32-4t32-4 32 4 30 0" fill="none" class="k"/><path d="M146 204q0 44 22 42t18-42z" fill="#ff8fae" class="k"/></g>
- ${g('neck')}${g('eye')}${g('hat')}${night?mute('<g class="k"><path d="M104 66Q126-14 190-6q62 8 76 78-34-44-58-14-52-26-104 8z" fill="#6f8fc4"/><path d="M98 76q62-44 124 0l-6 15q-56-36-112 0z" fill="#f4efe2"/><circle cx="267" cy="80" r="12" fill="#f4efe2"/></g>'):''}</g></g>${night?mute('<path d="M-40 246Q160 214 360 246V340H-40z" fill="#8aa0a8" class="k"/><path d="M-40 246Q160 214 360 246v16Q160 230-40 262z" fill="#f4efe2" class="k"/>')+'<g id="kept">'+keptArt()+'</g>':''}</svg>`};
-const paint=()=>{const c=(S.wear.col?GIFT[S.wear.col].c:['#e63e7b','#b8245c']).map(mute);document.documentElement.style.setProperty('--body',c[0]);document.documentElement.style.setProperty('--dark',c[1])};
+ ${g('neck')}${g('eye')}${g('hat')}</g></g></svg>`};
+const hue=()=>S.wear.col?GIFT[S.wear.col].c:['#e63e7b','#b8245c'];
+const paint=()=>{const c=hue().map(x=>night?mute(x):x);document.documentElement.style.setProperty('--body',c[0]);document.documentElement.style.setProperty('--dark',c[1])};
 const mood=m=>$('#mon')?.setAttribute('data-m',m);
 const gaze=(x,y)=>{const m=$('#mon');if(!m)return;const r=m.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height*.45),n=Math.hypot(dx,dy)||1;m.querySelectorAll('.pup').forEach(p=>p.style.transform=`translate(${dx/n*9}px,${dy/n*9}px)`)};
 const mouth=()=>{const r=$('#mon').getBoundingClientRect(),h=Math.min(r.height,r.width*372/320);return[r.left+r.width/2,r.bottom-h*.27]};
@@ -424,29 +449,96 @@ const IC={home:'<svg viewBox="0 0 24 24" fill="#2b1233"><path d="M12 2L1 12h3v10
 const HAND='<path d="M30 50V14q0-9 8-9t8 9v26l26 6q12 3 10 16l-4 30H40L20 66q-4-9 10-4z" fill="#fff"/>';
 /* Mobilen som skickas har Glufs på skärmen, så att det syns att det är just den här mobilen. */
 const TEL='<svg class="o tel" viewBox="0 0 60 100"><rect x="4" y="4" width="52" height="92" rx="11" fill="#ffc629"/><path d="M5 72h50v12q0 11-11 11H16q-11 0-11-11z" fill="#12a09a"/><path d="M15 72V50q0-20 15-20t15 20v22z" fill="#e63e7b"/><circle cx="24" cy="48" r="3" fill="#2b1233"/><circle cx="36" cy="48" r="3" fill="#2b1233"/><path d="M23 59q7 6 14 0" class="l"/></svg>';
-let G={kept:[],run:0,team:[],turn:null,busy:false},cur=null,idle=[];
+let G={run:0,team:[],turn:null,busy:false},cur=null,idle=[];
 const chosen=new Set();
 const clearIdle=()=>{idle.forEach(clearTimeout);idle=[];$('#finger')?.remove()};
 const ALIVE=run=>run===G.run;
 
-const GEN={moon:'<svg viewBox="0 0 24 24" fill="#2b1233"><path d="M14 2a10 10 0 1 0 8 14A9 9 0 0 1 14 2z"/></svg>',sun:'<svg viewBox="0 0 24 24" fill="#242838" stroke="#242838" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.300 1.300M17.700 17.700L19 19M19 5l-1.300 1.300M6.300 17.700L5 19"/></svg>'};
-const dusk=o=>$('#dusk').style.opacity=o;
-const light=()=>{night=S.night;document.documentElement.classList.toggle('night',night);const m=$('meta[name=theme-color]');if(m)m.content=night?'#4a546c':'#ffb300'};
-function home(){
-  light();dusk(0);
-  G={kept:[],run:G.run+1,team:[],turn:null,busy:false};clearIdle();hush();paint();$('#pass')?.remove();$('#cloud')?.remove();
-  $('#stage').innerHTML=`<div id="top"><button class="round" id="moon" aria-label="${night?'Vanliga spelet':'Lugnt spel, Godnatt Glufs'}">${night?GEN.sun:GEN.moon}</button><button class="round" id="gear" aria-label="Inställningar för vuxna">${IC.gear}</button></div><h1 id="title">${night?'Godnatt Glufs':'Mata Glufs'}</h1>${monster()}`;
-  $('#table').innerHTML=`<div id="who">${PALS.map(p=>`<button class="pal" data-p="${p}" aria-label="${p}" aria-pressed="${chosen.has(p)}">${mute(face(p))}</button>`).join('')}</div><button id="go" aria-label="Spela" ${chosen.size?'':'hidden'}><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="#fff" stroke="#2b1233" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
+const dusk=o=>{const d=$('#dusk').style;d.transition=o?'':'opacity .5s';d.opacity=o};
+const setNight=n=>{night=n;document.documentElement.classList.toggle('night',n);const m=$('meta[name=theme-color]');if(m)m.content=n?'#6d5a5d':'#ffb300';paint()};
+function menu(){
+  G.off?.();setNight(false);dusk(0);lull(false);hush();clearIdle();$('#tool')?.remove();$('#pass')?.remove();$('#cloud')?.remove();G={run:G.run+1,team:[],busy:false};
+  $('#table').innerHTML='';const c=hue().map(mute);
+  $('#stage').innerHTML=`<div id="menu"><button id="m-mata" aria-label="Mata Glufs"><span>Mata Glufs</span>${monster().replace('data-m="smile"','data-m="open"')}</button><button id="m-natta" style="--body:${c[0]};--dark:${c[1]};--ink:#2b2230" aria-label="Natta Glufs"><span>Natta Glufs</span>${sleeper(true).replace(/class="lid d"/g,'class="lid d" style="animation:none;transform:scaleY(.62)"')}</button><button class="round gear" id="gear" aria-label="Inställningar för vuxna">${IC.gear}</button></div>`;
+  $('#stage').style.position='static';
   $('#gear').onclick=adult;
-  $('#moon').onclick=()=>{unlock();S.night=!S.night;save();home()};
-  $('#who').onclick=e=>{const b=e.target.closest('.pal');if(!b)return;unlock();SFX.pop();const p=b.dataset.p;chosen.has(p)?chosen.delete(p):chosen.add(p);b.setAttribute('aria-pressed',chosen.has(p));$('#go').hidden=!chosen.size;if(!night){mood(chosen.size?'open':'smile');gaze(...mid(b))}};
+  $('#m-mata').onclick=()=>{unlock();SFX.pop();home()};
+  $('#m-natta').onclick=()=>{unlock();natta()};
+}
+
+/* ---------- Natta Glufs: sex mysiga steg. Allt man gör är rätt. ---------- */
+const LAMP='<path d="M50 6L62 34l31 3-23 21 7 31-27-16-27 16 7-31L7 37l31-3z" fill="#8d7c74"/><path class="lit" d="M50 6L62 34l31 3-23 21 7 31-27-16-27 16 7-31L7 37l31-3z" fill="#f3d08c"/>';
+const BRUSH='<svg class="o" viewBox="0 0 100 100"><path d="M34 34l10-10 50 50q4 6-2 10t-10 0z" fill="#8fa6b5"/><path d="M12 30l18-18 18 18-18 18z" fill="#e0d5c2"/><path d="M18 30l12-12M24 36l12-12M30 42l12-12" class="l" style="stroke-width:3"/></svg>';
+function natta(){
+  const run=G.run+1;G={run,team:[],busy:false,state:'natt'};setNight(true);dusk(0);
+  $('#stage').style.position='';
+  $('#stage').innerHTML=`<div id="top" style="position:relative;z-index:3;pointer-events:none"><button class="round" id="back" style="pointer-events:auto" aria-label="Hem">${IC.home}</button></div><div id="lamps">${[0,1,2].map(i=>`<button class="lamp" data-i="${i}" aria-label="Lykta" disabled><i></i>${svg(LAMP)}</button>`).join('')}</div>${sleeper(false)}`;
+  $('#table').innerHTML='<div id="quilt"></div><div id="cush"></div>';
+  $('#back').onclick=menu;lull(true);
+  const on=()=>ALIVE(run),lid=v=>$('#mon').style.setProperty('--lid',v);
+  const hint=(t,el)=>{clearIdle();say(t);const again=()=>{if(!on())return;say(t);if(el){$('#finger')?.remove();const[x,y]=mid(el());document.body.insertAdjacentHTML('beforeend',`<svg id="finger" class="o" viewBox="0 0 100 100" style="left:${x-22}px;top:${y-4}px">${HAND}</svg>`)}};idle.push(setTimeout(again,11000),setTimeout(again,32000))};
+  /* gnugga eller klappa: fingret drar verktyget, och bara sträckan räknas */
+  const rub=(tool,need,at,step)=>new Promise(done=>{
+    let sum=0,last=null,tick=0,stop=false;const t=document.createElement('div');t.id='tool';t.className='show';t.innerHTML=tool;document.body.append(t);
+    const put=(x,y)=>{t.style.left=x-30+'px';t.style.top=y-30+'px'};{const m=$('#mon').getBoundingClientRect();put(m.left+m.width/2,m.bottom-m.height*at)}
+    const add=(d,x,y)=>{if(stop)return;sum+=d;tick+=d;if(tick>70){tick=0;step(Math.min(1,sum/need),x,y)}if(sum>=need){stop=true;off();t.classList.add('soft');setTimeout(()=>t.remove(),1500);clearIdle();done()}};
+    const app=$('#app'),dn=e=>{if(e.target.closest('#back'))return;unlock();last=[e.clientX,e.clientY];t.className='';put(...last);$('#finger')?.remove();add(90,...last)},
+      mv=e=>{if(!last)return;const d=Math.hypot(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY];put(...last);add(Math.min(d,60),...last)},up=()=>{last=null},
+      key=e=>{if(e.key===' '||e.key==='Enter'){if(e.target.closest?.('#back'))return;const m=$('#mon').getBoundingClientRect();add(150,m.left+m.width/2,m.bottom-m.height*at)}};
+    const ev=[['pointerdown',dn],['pointermove',mv],['pointerup',up],['pointercancel',up]];ev.forEach(([n,f])=>app.addEventListener(n,f));addEventListener('keydown',key);
+    const off=()=>{ev.forEach(([n,f])=>app.removeEventListener(n,f));removeEventListener('keydown',key)};G.off=off});
+  const glide=async(el,to)=>{const a=el.getBoundingClientRect(),b=to.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;const c=el.cloneNode(true);c.style.cssText='width:100%;height:100%';f.append(c);document.body.append(f);el.style.visibility='hidden';
+    await f.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${b.width/a.width})`}],{duration:calm?1:2000,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{});to.style.opacity=1;f.remove()};
+  const offer=(items,label)=>{$('#cush').className='';$('#cush').style.animation='none';void $('#cush').offsetWidth;$('#cush').style.animation='';$('#cush').innerHTML=items.map((h,i)=>`<button class="cushion" data-i="${i}" aria-label="${label[i]}">${h}</button>`).join('');return[...document.querySelectorAll('.cushion')]};
+  const one=bs=>new Promise(done=>bs.forEach(b=>b.onclick=()=>{unlock();clearIdle();HUSH.tap();bs.forEach(x=>{x.onclick=null});done(b)}));
+  const clear=async()=>{$('#cush').classList.add('soft');await wait(1500);if(on()){$('#cush').innerHTML='';$('#cush').classList.remove('soft')}};
+  const yawn=async()=>{mood('yawn');await wait(3400);if(on())mood('smile')};
+  (async()=>{
+    await wait(900);if(!on())return;
+    /* 1 tänderna */
+    mood('teeth');hint('Ska vi borsta tänderna?');
+    await rub(BRUSH,2100,.3,(q,x,y)=>{HUSH.brush();$('#dirt').style.opacity=1-q;const m=$('#mon').getScreenCTM(),sx=(x-m.e)/m.a,sy=(y-m.f)/m.d,f=$('#foam');f.insertAdjacentHTML('beforeend',`<circle cx="${Math.max(104,Math.min(216,sx+R()*30-15))}" cy="${Math.max(188,Math.min(228,sy+R()*24-12))}" r="${5+R()*8}" fill="#eee6d8" stroke="#2b2230" stroke-width="2"/>`);if(f.childElementCount>16)f.firstElementChild.remove()});
+    if(!on())return;$('#dirt').style.opacity=0;$('#foam').classList.add('soft');say('Åh, vad skönt.');lid(.2);await wait(3000);if(!on())return;mood('smile');await wait(700);if(!on())return;
+    /* 2 mössan */
+    let bs=offer(CAPC.map(c=>mute(`<svg class="o" viewBox="88 -18 200 122" style="stroke-width:5">${cap(c).replace('class="k"','')}</svg>`)),['blå mössa','gul mössa','rosa mössa']);
+    hint('Vilken mössa ska jag ha?',()=>bs[1]);let b=await one(bs);if(!on())return;
+    $('#ncap').innerHTML=mute(cap(CAPC[b.dataset.i]));$('#ncap').style.opacity=0;await glide(b.firstElementChild,$('#ncap'));if(!on())return;say('Mm, varm och mjuk.');lid(.28);await clear();await wait(1300);if(!on())return;
+    /* 3 täcket */
+    bs=offer([0,1,2].map(i=>`<div class="q${i}"></div>`),['rutigt täcke','randigt täcke','prickigt täcke']);
+    hint('Vilket täcke är mysigast?',()=>bs[1]);b=await one(bs);if(!on())return;
+    $('#quilt').className='q'+b.dataset.i+' on';say('Det är det mysigaste.');lid(.36);await clear();await wait(1500);if(!on())return;
+    /* 4 gosedjuren: alla får plats */
+    const ps=mix(PALS).slice(0,3),SP=[[-40,206,112],[248,206,112],[118,242,84]];
+    bs=offer(ps.map(x=>mute(face(x))),ps);hint('Får mina vänner sova här?',()=>bs.find(x=>!x.disabled));
+    await new Promise(done=>{let n=0,moving=false;bs.forEach(x=>x.onclick=async()=>{if(moving||x.disabled)return;moving=true;unlock();HUSH.tap();clearIdle();x.disabled=true;const[px,py,w]=SP[n++];
+      $('#pals').insertAdjacentHTML('beforeend',`<svg x="${px}" y="${py}" width="${w}" height="${w}" class="o" viewBox="0 0 100 100" style="opacity:0">${new DOMParser().parseFromString(mute(face(ps[x.dataset.i])),'text/html').querySelector('svg').innerHTML}</svg>`);
+      await glide(x.firstElementChild,$('#pals').lastElementChild);if(!on())return;moving=false;say(['Välkommen.','Kryp ner du med.','Alla får plats.'][n-1]);lid(.36+.05*n);if(n===3)done()})});
+    await clear();await wait(1400);if(!on())return;await yawn();if(!on())return;
+    /* 5 lyktorna */
+    const L=[...document.querySelectorAll('.lamp')];L.forEach(x=>{x.disabled=false;x.classList.add('ask')});hint('Kan du släcka lyktorna?',()=>L.find(x=>!x.disabled).querySelector('svg'));
+    await new Promise(done=>{let n=0;L.forEach(x=>x.onclick=()=>{unlock();clearIdle();HUSH.off();x.disabled=true;x.classList.remove('ask');x.classList.add('off');n++;dusk(.11*n);lid(.52+.05*n);boxG=1-.2*n;if(n===3)done()})});
+    await wait(3200);if(!on())return;
+    /* 6 klappa */
+    hint('Klappa mig lite.');
+    await rub(mute(`<svg class="o" viewBox="0 0 100 100"><path d="M22 62q-14-10-8-17t18 4V20q0-8 7-8t7 8v-6q0-8 7-8t7 8v8q1-7 7-7t7 8v8q1-6 6-6t6 8v30q0 27-27 27-20 0-37-28z" fill="#f4efe2"/></svg>`),2600,.62,q=>{HUSH.purr();lid(.67+.33*q);dusk(.33+.1*q)});
+    if(!on())return;lid(1);dusk(.5);await wait(1800);if(!on())return;say('God natt.');G.state='sleep';boxG=.35;
+    await wait(16000);if(!on())return;lull(false);dusk(.86);
+  })();
+}
+function home(){
+  $('#stage').style.position='';setNight(false);
+  G={run:G.run+1,team:[],turn:null,busy:false};clearIdle();hush();paint();$('#pass')?.remove();$('#cloud')?.remove();
+  $('#stage').innerHTML=`<div id="top"><button class="round" id="back" aria-label="Tillbaka">${IC.home}</button></div><h1 id="title">Mata Glufs</h1>${monster()}`;
+  $('#back').onclick=()=>{SFX.pop();menu()};
+  $('#table').innerHTML=`<div id="who">${PALS.map(p=>`<button class="pal" data-p="${p}" aria-label="${p}" aria-pressed="${chosen.has(p)}">${face(p)}</button>`).join('')}</div><button id="go" aria-label="Spela" ${chosen.size?'':'hidden'}><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="#fff" stroke="#2b1233" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
+  $('#who').onclick=e=>{const b=e.target.closest('.pal');if(!b)return;unlock();SFX.pop();const p=b.dataset.p;chosen.has(p)?chosen.delete(p):chosen.add(p);b.setAttribute('aria-pressed',chosen.has(p));$('#go').hidden=!chosen.size;mood(chosen.size?'open':'smile');gaze(...mid(b))};
   $('#go').onclick=()=>{unlock();SFX.yes();start()};
 }
 const mid=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 
 function start(){
-  G={kept:[],night,run:G.run+1,team:mix([...chosen]),i:-1,bites:0,busy:false,t:0,limit:0,many:chosen.size>1};
-  if(G.many&&!night)G.limit=50+12*G.team.length+ri(40);
+  G={run:G.run+1,team:mix([...chosen]),i:-1,bites:0,busy:false,t:0,limit:0,many:chosen.size>1};
+  if(G.many)G.limit=50+12*G.team.length+ri(40);
   turn();
 }
 function turn(){
@@ -454,21 +546,21 @@ function turn(){
   if(G.many){
     if(++G.i>=G.team.length){const l=G.team.at(-1);G.i=0;G.team=mix(G.team);if(G.team[0]===l)G.team.push(G.team.shift())}
     const from=G.who;G.who=G.team[G.i];G.state='pass';hush();clearIdle();
-    const b=document.createElement('div');b.id='pass';b.style.background=night?'var(--wall)':PAL[G.who].g;
-    b.innerHTML=mute(`<button class="take" aria-label="Jag är ${DEN[G.who]} och har mobilen">${face(G.who)}<svg class="o tap" viewBox="0 0 100 100">${HAND}</svg></button><div class="way"><svg class="o dots" viewBox="0 0 100 190" preserveAspectRatio="xMidYMid meet"><path d="M26 54L50 32l24 22M26 104l24-22 24 22M26 154l24-22 24 22" class="l" style="stroke-width:9;opacity:.28"/></svg>${TEL}</div>${from?`<div class="from">${face(from)}</div>`:''}`);
+    const b=document.createElement('div');b.id='pass';b.style.background=PAL[G.who].g;
+    b.innerHTML=`<button class="take" aria-label="Jag är ${DEN[G.who]} och har mobilen">${face(G.who)}<svg class="o tap" viewBox="0 0 100 100">${HAND}</svg></button><div class="way"><svg class="o dots" viewBox="0 0 100 190" preserveAspectRatio="xMidYMid meet"><path d="M26 54L50 32l24 22M26 104l24-22 24 22M26 154l24-22 24 22" class="l" style="stroke-width:9;opacity:.28"/></svg>${TEL}</div>${from?`<div class="from">${face(from)}</div>`:''}`;
     $('#app').append(b);SFX.pop();say(`Ge mobilen till ${DEN[G.who]}!`);
     b.firstElementChild.onclick=()=>{if(!ALIVE(run)||G.state!=='pass')return;unlock();b.remove();SFX.pop();ask()};
   }else{G.who=G.team[0];ask()}
 }
 function frame(bubble,opts,extra=''){
   const old=G.fat||1;
-  $('#stage').innerHTML=`<div id="top"><button class="round" id="back" aria-label="Hem">${IC.home}</button>${G.many||G.night?'':`<div id="beads" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<i class="${i<G.bites?'on':''}"></i>`).join('')}</div>`}<span class="round" style="padding:3px">${mute(face(G.who)).replace('<svg ','<svg style="width:36px;height:36px" ')}</span></div><button id="bubble" aria-label="Lyssna igen">${mute(bubble)}</button>${monster()}`;
-  $('#mon').style.setProperty('--fat',old);$('#mon').style.setProperty('--lid',.2+.1*G.kept.length);rumbleClass();
-  $('#table').innerHTML=`<div id="opts" class="${opts.length===4?'four':''}" style="--c:${opts.length===4?2:3}">${opts.map((o,i)=>`<button class="plate" data-i="${i}" ${o.ok?'data-ok':''} aria-label="${o.l}" style="animation-delay:${i*70}ms">${mute(o.h)}</button>`).join('')}</div>`;
+  $('#stage').innerHTML=`<div id="top"><button class="round" id="back" aria-label="Hem">${IC.home}</button>${G.many?'':`<div id="beads" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<i class="${i<G.bites?'on':''}"></i>`).join('')}</div>`}<span class="round" style="padding:3px">${face(G.who).replace('<svg ','<svg style="width:36px;height:36px" ')}</span></div><button id="bubble" aria-label="Lyssna igen">${bubble}</button>${monster()}`;
+  $('#mon').style.setProperty('--fat',old);rumbleClass();
+  $('#table').innerHTML=`<div id="opts" class="${opts.length===4?'four':''}" style="--c:${opts.length===4?2:3}">${opts.map((o,i)=>`<button class="plate" data-i="${i}" ${o.ok?'data-ok':''} aria-label="${o.l}" style="animation-delay:${i*70}ms">${o.h}</button>`).join('')}</div>`;
   $('#back').onclick=()=>{SFX.pop();home()};
 }
 function ask(){
-  cur=G.night?calmTask(G.who):nextTask(G.who);cur.first=true;cur.wrong=0;G.state='ask';G.busy=false;
+  cur=nextTask(G.who);cur.first=true;cur.wrong=0;G.state='ask';G.busy=false;
   frame(cur.bubble,cur.opts);
   $('#bubble').onclick=()=>{unlock();prompt1()};
   document.querySelectorAll('.plate').forEach(hook);
@@ -481,14 +573,13 @@ function prompt1(){
 function nudge(){
   clearIdle();const c=cur,run=G.run,ok=()=>ALIVE(run)&&cur===c&&G.state==='ask'&&!G.busy;
   const point=()=>{if(!ok())return;$('#finger')?.remove();const[x,y]=mid($('.plate[data-ok]'));document.body.insertAdjacentHTML('beforeend',`<svg id="finger" class="o" viewBox="0 0 100 100" style="left:${x-22}px;top:${y-4}px">${HAND}</svg>`)};
-  if(G.night){idle.push(setTimeout(()=>ok()&&prompt1(),25000),setTimeout(point,S.seen?45000:9000));return}
   if(!S.seen)idle.push(setTimeout(point,3500));
   idle.push(setTimeout(()=>ok()&&prompt1(),c.drum?13000:10000),setTimeout(point,24000));
 }
 function hook(b){
   let sx,sy,drag=false,on=false;
   b.onpointerdown=e=>{if(G.busy)return;unlock();on=true;drag=false;sx=e.clientX;sy=e.clientY;try{b.setPointerCapture(e.pointerId)}catch{}};
-  b.onpointermove=e=>{if(!on)return;const x=e.clientX-sx,y=e.clientY-sy;if(!drag&&Math.hypot(x,y)>12){drag=true;b.style.animation='none';b.style.zIndex=5;b.style.position='relative';if(!G.busy&&!night)mood('open')}if(drag){b.style.transform=`translate(${x}px,${y}px)`;gaze(e.clientX,e.clientY)}};
+  b.onpointermove=e=>{if(!on)return;const x=e.clientX-sx,y=e.clientY-sy;if(!drag&&Math.hypot(x,y)>12){drag=true;b.style.animation='none';b.style.zIndex=5;b.style.position='relative';if(!G.busy)mood('open')}if(drag){b.style.transform=`translate(${x}px,${y}px)`;gaze(e.clientX,e.clientY)}};
   const up=(e,cancel)=>{if(!on)return;on=false;const hit=!cancel&&(!drag||e.clientY<$('#table').getBoundingClientRect().top+6);
     if(hit)feed(b);else{mood('smile');b.style.transform='';b.style.zIndex=''}};
   b.onpointerup=e=>up(e);b.onpointercancel=e=>up(e,true);
@@ -502,27 +593,8 @@ const fly=async(b,back)=>{
   await box.animate(a,{duration:calm?1:back?420:430,easing:'ease-in-out'}).finished.catch(()=>{});box.remove()};
 function crumbs(n,cols){if(calm)return;const[x,y]=mouth();for(let i=0;i<n;i++){const c=document.createElement('i');c.className='crumb';c.style.cssText=`left:${x}px;top:${y}px;background:${pick(cols)}`;document.body.append(c);const a=R()*7,d=60+R()*130;c.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-50}px) rotate(200deg)`,offset:.5},{transform:`translate(${Math.cos(a)*d*1.3}px,${Math.sin(a)*d+220}px) rotate(500deg)`,opacity:0}],{duration:900+R()*500}).finished.then(()=>c.remove()).catch(()=>c.remove())}}
 
-/* ---------- Godnatt Glufs: saken glider ner på täcket, ögonlocken sjunker och rummet blir mörkare ---------- */
-async function tuck(b){
-  G.busy=true;clearIdle();const run=G.run,o=cur.opts[b.dataset.i],c=cur;b.style.transform='';b.style.zIndex='';
-  if(!o.ok){c.wrong++;SFX.pop();b.classList.add('gone');b.disabled=true;await wait(1500);if(!ALIVE(run))return;G.busy=false;$('.plate[data-ok]').classList.add('glow');prompt1();nudge();return}
-  S.seen=true;save();SFX.yes();
-  const el=b.firstElementChild,a=el.getBoundingClientRect(),inner=el.tagName==='SPAN'?`<text x="50" y="80" text-anchor="middle" font-size="86" font-weight="700" class="n" fill="#d8d1c2">${el.textContent}</text>`:el.innerHTML;
-  G.kept.push(inner);$('#kept').innerHTML=keptArt();const to=$('#kept').lastElementChild;to.style.opacity=0;
-  const t=to.getBoundingClientRect(),box=document.createElement('div');box.className='fly';box.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;display:grid;place-items:center`;const cp=el.cloneNode(true);if(cp.tagName==='SPAN')cp.style.cssText=`font-size:${getComputedStyle(el).fontSize};color:#d8d1c2`;else cp.style.cssText='width:100%;height:100%';box.append(cp);document.body.append(box);el.style.visibility='hidden';
-  await box.animate([{transform:'none'},{transform:`translate(${t.left+t.width/2-a.left-a.width/2}px,${t.top+t.height/2-a.top-a.height/2}px) scale(${Math.min(1,t.width/Math.max(a.width,a.height))})`}],{duration:calm?1:2200,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{});
-  to.style.opacity=1;box.remove();if(!ALIVE(run))return;
-  const n=G.kept.length;$('#mon').style.setProperty('--lid',.2+.1*n);dusk(.05*n);say(c.done);await wait(2600);if(!ALIVE(run))return;
-  $('#opts').classList.add('fade');$('#bubble').classList.add('fade');
-  if(n===3||n===5){mood('open');await wait(3200);if(!ALIVE(run))return;mood('smile')}else await wait(1600);
-  if(!ALIVE(run))return;n>=SLOT?asleep():turn();
-}
-async function asleep(){
-  const run=G.run;G.state='sleep';G.busy=true;$('#bubble').disabled=true;$('#opts').innerHTML='';$('#mon').style.setProperty('--lid',1);dusk(.45);say('God natt.');
-  await wait(14000);if(ALIVE(run))dusk(.8);
-}
 async function feed(b){
-  if(G.busy||G.state!=='ask')return;if(G.night){tuck(b);return}G.busy=true;clearIdle();
+  if(G.busy||G.state!=='ask')return;G.busy=true;clearIdle();
   const run=G.run,o=cur.opts[b.dataset.i],c=cur;mood('open');gaze(...mid(b));SFX.pop();
   await fly(b);if(!ALIVE(run))return;
   b.style.transform='';b.style.zIndex='';
@@ -543,9 +615,9 @@ async function feed(b){
   }
 }
 /* Dold klocka när flera spelar: magen kurrar mer och mer. */
-const rumbleClass=()=>{const m=$('#mon');if(!m||!G.many||G.night)return;const q=G.t/G.limit;m.classList.toggle('r1',q>.5&&q<=.8);m.classList.toggle('r2',q>.8)};
+const rumbleClass=()=>{const m=$('#mon');if(!m||!G.many)return;const q=G.t/G.limit;m.classList.toggle('r1',q>.5&&q<=.8);m.classList.toggle('r2',q>.8)};
 let gr=0;
-setInterval(()=>{if(!G.many||G.night||document.hidden||$('#adult').open||!['ask','pass'].includes(G.state))return;
+setInterval(()=>{if(!G.many||document.hidden||$('#adult').open||!['ask','pass'].includes(G.state))return;
   G.t+=.25;gr+=.25;const q=G.t/G.limit;rumbleClass();
   if(q>.3&&gr>=(q>.8?1.6:q>.55?4:8)){gr=0;SFX.rumble(q)}
   if(q>=1&&!G.busy)burp()},250);
@@ -592,12 +664,12 @@ function adult(){
   $('#progs').innerHTML=ps.length?ps.map(p=>`<div class="prog">${face(p)}<div>${Object.keys(SK).filter(k=>S.lv[p][k]?.n).map(k=>{const x=S.lv[p][k];return `<div><span>${SK[k]}</span><span>${STEG[k][Math.min(STEG[k].length-1,Math.floor(x.v))]}<b style="display:block"><i style="width:${Math.max(4,Math.round(x.v/STEG[k].length*100))}%"></i></b></span></div>`}).join('')}</div></div>`).join(''):'<p>Här syns vad varje djur övar på, när någon har spelat.</p>';
   $('#reset').textContent='Börja om från början';$('#reset').dataset.sure='';$('#adult').showModal();$('#adult').scrollTop=0}
 $('#aclose').onclick=()=>$('#adult').close();
-$('#adult').addEventListener('close',()=>{hush();home()});
+$('#adult').addEventListener('close',()=>{hush();menu()});
 $('#vtest').onclick=()=>{unlock();SFX.yes();const was=S.talk;S.talk=true;say('Hej! Jag heter Glufs. Jag vill ha tre äpplen!');S.talk=was};
 $('#reset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tryck igen för att radera allt';return}S.lv={};S.wear={};S.seen=false;save();paint();adult2()};
 function adult2(){$('#reset').textContent='Klart, allt är raderat';$('#reset').dataset.sure='';$('#progs').innerHTML='<p>Här syns vad varje djur övar på, när någon har spelat.</p>'}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();ac?.suspend?.()}else ac?.resume?.()});
-home();
+if(/^#(natta|godnatt)$/.test(location.hash))natta();else menu();
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
