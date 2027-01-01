@@ -16,6 +16,16 @@ Installerbar webbapp utan konton och server, och den fungerar offline när den h
 - **Fel svar:** maten spottas ut och försvinner från bordet, så det går alltid att komma vidare.
 - **Vuxensidan:** tryck på reglageknappen på startskärmen. Där syns framstegen, och där väljer man vad som övas.
 
+## Godnatt Glufs, det lugna spelet
+
+Månen på startskärmen byter till ett lugnt spel för nedvarvning. Det går också att öppna direkt med `#godnatt`.
+Glufs ska sova och vill ha med sig sex saker i sängen.
+
+- Dova färger (samma bilder, dämpade av `mute`), långsamma rörelser, mjuka och låga ljud, ingen vibration.
+- Inga poäng, presenter eller klockor. Fel svar tonas bort och rätt svar får en svag ring.
+- Uppgifterna är ett steg lättare än barnets nivå, har högst tre val och ändrar inte nivån.
+- Ögonlocken sjunker och rummet blir mörkare för varje sak. När Glufs har somnat är spelet slut, utan knapp för en ny omgång.
+
 ## Det här övas
 
 | Område | Från | Till |
