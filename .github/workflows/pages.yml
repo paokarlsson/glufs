@@ -1,0 +1,38 @@
+name: Publicera till GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Kontrollera JavaScript
+        run: |
+          node --check site/sw.js
+          sed -n '/^<script>$/,/^<\/script>$/p' site/index.html | sed '1d;$d' > /tmp/spel.js
+          test -s /tmp/spel.js
+          node --check /tmp/spel.js
+      - name: Sätt version i service workern
+        run: sed -i "s/__VERSION__/${GITHUB_SHA::12}/" site/sw.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
