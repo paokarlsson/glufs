@@ -14,7 +14,7 @@ Installerbar webbapp utan konton och server, och den fungerar offline när den h
   vilket, och den som får den trycker på sitt djur. Magen kurrar mer och mer. Den som håller
   mobilen när Glufs rapar väljer presenten. Ingen åker ut.
 - **Fel svar:** maten spottas ut och försvinner från bordet, så det går alltid att komma vidare.
-- **Vuxensidan:** håll inne låset på startskärmen. Där syns framstegen, och där väljer man vad som övas.
+- **Vuxensidan:** tryck på reglageknappen på startskärmen. Där syns framstegen, och där väljer man vad som övas.
 
 ## Det här övas
 

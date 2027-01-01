@@ -36,10 +36,6 @@ svg{display:block}[hidden]{display:none!important}
 #top{width:100%;max-width:760px;height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .round{width:48px;height:48px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;flex:none}
 .round svg{width:26px;height:26px}
-#lock{position:relative;overflow:hidden}
-#lock::before{content:"";position:absolute;inset:0;background:var(--cloth);transform:scaleY(0);transform-origin:bottom}
-#lock.hold::before{transform:scaleY(1);transition:transform 1.2s linear}
-#lock svg{position:relative}
 #beads{display:flex;gap:7px}
 #beads i{width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:#ffe08a}
 #beads i.on{background:var(--body);animation:pop .4s}
@@ -360,7 +356,7 @@ const grade=(p,t,ok)=>{const x=lev(p,t.k);x.n++;if(!ok)x.miss++;
   x.v=Math.max(0,Math.min(STEG[t.k].length-.01,x.v));save()};
 
 /* ---------- Monstret ---------- */
-const eye=(x,s)=>`<circle cx="${x}" cy="122" r="31" fill="#fff" class="k"/><g class="pup"><circle cx="${x+s}" cy="126" r="15" fill="#2b1233"/><circle cx="${x+s+6}" cy="119" r="5" fill="#fff"/></g><path class="lid d" d="M${x-31} 122a31 31 0 0 1 62 0z M${x-31} 122a31 31 0 0 0 62 0z"/>`;
+const eye=(x,s)=>`<circle cx="${x}" cy="122" r="31" fill="#fff" class="k"/><g class="pup"><circle cx="${x+s}" cy="126" r="15" fill="#2b1233"/><circle cx="${x+s+6}" cy="119" r="5" fill="#fff"/></g><clipPath id="ey${x}"><circle cx="${x}" cy="122" r="29"/></clipPath><g clip-path="url(#ey${x})"><path class="lid d" d="M${x-31} 91h62v62h-62z"/></g>`;
 const monster=()=>{const w=S.wear,g=s=>w[s]?`<g class="k" style="stroke-width:5">${GIFT[w[s]].d}</g>`:'';
  return `<svg id="mon" data-m="smile" viewBox="0 -52 320 372" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Glufs"><g class="all"><g class="fat">
  <path d="M44 210Q-4 190 6 148q12-14 24 2 2 26 30 30z" class="b k"/><path d="M276 210q48-20 38-62-12-14-24 2-2 26-30 30z" class="b k"/>
@@ -381,7 +377,7 @@ const gaze=(x,y)=>{const m=$('#mon');if(!m)return;const r=m.getBoundingClientRec
 const mouth=()=>{const r=$('#mon').getBoundingClientRect(),h=Math.min(r.height,r.width*372/320);return[r.left+r.width/2,r.bottom-h*.27]};
 
 /* ---------- Läge ---------- */
-const IC={home:'<svg viewBox="0 0 24 24" fill="#2b1233"><path d="M12 2L1 12h3v10h6v-6h4v6h6V12h3z"/></svg>',lock:'<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#2b1233" stroke-width="3"/><path d="M4 11h16v11H4z" fill="#2b1233"/></svg>'};
+const IC={home:'<svg viewBox="0 0 24 24" fill="#2b1233"><path d="M12 2L1 12h3v10h6v-6h4v6h6V12h3z"/></svg>',gear:'<svg viewBox="0 0 24 24" fill="none" stroke="#2b1233" stroke-width="3" stroke-linecap="round"><path d="M3 7h18M3 17h18"/><circle cx="15" cy="7" r="3" fill="#fffdf6"/><circle cx="8" cy="17" r="3" fill="#fffdf6"/></svg>'};
 const HAND='<path d="M30 50V14q0-9 8-9t8 9v26l26 6q12 3 10 16l-4 30H40L20 66q-4-9 10-4z" fill="#fff"/>';
 /* Mobilen som skickas har Glufs på skärmen, så att det syns att det är just den här mobilen. */
 const TEL='<svg class="o tel" viewBox="0 0 60 100"><rect x="4" y="4" width="52" height="92" rx="11" fill="#ffc629"/><path d="M5 72h50v12q0 11-11 11H16q-11 0-11-11z" fill="#12a09a"/><path d="M15 72V50q0-20 15-20t15 20v22z" fill="#e63e7b"/><circle cx="24" cy="48" r="3" fill="#2b1233"/><circle cx="36" cy="48" r="3" fill="#2b1233"/><path d="M23 59q7 6 14 0" class="l"/></svg>';
@@ -392,13 +388,9 @@ const ALIVE=run=>run===G.run;
 
 function home(){
   G={run:G.run+1,team:[],turn:null,busy:false};clearIdle();hush();paint();$('#pass')?.remove();$('#cloud')?.remove();
-  $('#stage').innerHTML=`<div id="top"><span></span><button class="round" id="lock" aria-label="För vuxna, håll inne">${IC.lock}</button></div><h1 id="title">Mata Glufs</h1>${monster()}`;
+  $('#stage').innerHTML=`<div id="top"><span></span><button class="round" id="gear" aria-label="Inställningar för vuxna">${IC.gear}</button></div><h1 id="title">Mata Glufs</h1>${monster()}`;
   $('#table').innerHTML=`<div id="who">${PALS.map(p=>`<button class="pal" data-p="${p}" aria-label="${p}" aria-pressed="${chosen.has(p)}">${face(p)}</button>`).join('')}</div><button id="go" aria-label="Spela" ${chosen.size?'':'hidden'}><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="#fff" stroke="#2b1233" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
-  const lock=$('#lock');let h;
-  const end=()=>{clearTimeout(h);lock.classList.remove('hold')};
-  lock.onpointerdown=()=>{lock.classList.add('hold');h=setTimeout(()=>{end();adult()},1200)};
-  lock.onpointerup=lock.onpointerleave=lock.onpointercancel=end;
-  lock.onclick=e=>{if(e.detail===0)adult()};lock.oncontextmenu=e=>e.preventDefault();
+  $('#gear').onclick=adult;
   $('#who').onclick=e=>{const b=e.target.closest('.pal');if(!b)return;unlock();SFX.pop();const p=b.dataset.p;chosen.has(p)?chosen.delete(p):chosen.add(p);b.setAttribute('aria-pressed',chosen.has(p));$('#go').hidden=!chosen.size;mood(chosen.size?'open':'smile');gaze(...mid(b))};
   $('#go').onclick=()=>{unlock();SFX.yes();start()};
 }
