@@ -29,7 +29,7 @@ jobs:
           test -s /tmp/spel.js
           node --check /tmp/spel.js
       - name: Sätt version i service workern
-        run: sed -i "s/__VERSION__/${GITHUB_SHA::12}/" site/sw.js
+        run: sed -i "s/__VERSION__/${GITHUB_SHA::12}/" site/sw.js site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
